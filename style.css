@@ -20,6 +20,8 @@ table {
     margin: 20px auto;
     border-collapse: collapse;
     width: 90%;
+    max-width: 600px;
+    min-width: 250px;
     font-size: 1em;
 }
 td, th {
@@ -39,11 +41,14 @@ form input[type="text"], form input[type="number"] {
 .note {
     background-color: #d6dde7;
     color:#416a9f;
-    padding:20px;
 }
 form {
     margin: 20px auto;
     width: 95%;
+    max-width: 650px;
+}
+.note {
+    padding:20px;
 }
 button {
     background-color: #416a9f;
@@ -62,6 +67,7 @@ button {
     margin:20px auto;
     font-size:1em;
     width: 95%;
+    max-width: 650px;
 }
 #gwaGoalSection {
     display: none;
@@ -70,6 +76,7 @@ button {
     justify-content: center;
     margin: 20px auto;
     width: 95%;
+    max-width: 650px;
 }
 .subjectsQuestion *, #gwaGoalSection * {
     margin:10px;
@@ -84,55 +91,72 @@ input::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
 }
-
 @media (max-width: 700px) {
+    html, body {
+        font-size: 18px;
+    }
     table {
         width: 100%;
-        font-size: 0.95em;
+        font-size: 1em;
     }
     .note, form, .subjectsQuestion, #gwaGoalSection {
         width: 100%;
         max-width: 100vw;
         padding-left: 5px;
         padding-right: 5px;
+        font-size: 1em;
     }
     button {
         width: 100%;
         min-width: 0;
+        font-size: 1em;
+        padding: 12px 0;
     }
     td, th {
-        padding: 6px;
-        font-size: 0.95em;
+        padding: 8px;
+        font-size: 1em;
+    }
+    h1 {
+        font-size: 1.2em;
+    }
+    input[type="text"], input[type="number"] {
+        font-size: 1em;
+        padding: 8px 4px;
+    }
+    p, label {
+        font-size: 1em;
     }
 }
 @media (max-width: 480px) {
     html, body {
-        font-size: 28px;
+        font-size: 18px;
     }
     table, .note, form, .subjectsQuestion, #gwaGoalSection {
-        font-size: 1.25em;
-        padding-left: 2px;
-        padding-right: 2px;
+        font-size: 1em;
+        padding-left: 8px;
+        padding-right: 8px;
     }
     td, th {
-        padding: 16px 6px;
-        font-size: 1.25em;
+        padding: 12px 6px;
+        font-size: 1em;
     }
     h1 {
-        font-size: 2em;
+        font-size: 1.4em;
+        margin-top: 10px;
+        margin-bottom: 10px;
     }
     button {
-        font-size: 1.25em;
-        padding: 20px 0;
+        font-size: 1em;
+        padding: 12px 0;
     }
     input[type="text"], input[type="number"] {
-        font-size: 1.25em;
-        padding: 16px 6px;
+        font-size: 1em;
+        padding: 10px 6px;
     }
     .note {
-        font-size: 1.25em;
+        font-size: 1em;
     }
     p, label {
-        font-size: 1.25em;
+        font-size: 1em;
     }
 }
