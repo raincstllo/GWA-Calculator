@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <title>What's the Bare Minimum?</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>What's the Bare Minimum?</h1>
+    <div class="subjectsQuestion">
+        <p>How many subjects do you have?</p>
+        <input type="number" id="subjectCount" min="1">
+        <button onclick="generateSubjectInputs()">Next</button>
+    </div>
+
+    <form id="subjectsForm"></form>
+
+    <div id="gwaGoalSection">
+        <p>What's your GWA goal?</p>
+        <input type="number" id="gwaGoal" step="0.01" min="75" max="100">
+        <button type="button" onclick="calculateMinimum()">Calculate</button>
+    </div>
+    <div id="result"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
