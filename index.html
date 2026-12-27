@@ -11,7 +11,13 @@
     <div class="subjectsQuestion">
         <p>How many subjects do you have?</p>
         <input type="number" id="subjectCount" min="1">
-        <button onclick="generateSubjectInputs()">Next</button>
+        <button onclick="askWeighted()">Next</button>
+    </div>
+
+    <div class="subjectsQuestion" id="weightedQuestion" style="display:none;">
+        <p>Are your grades weighted by units?</p>
+        <button type="button" onclick="chooseWeighted(true)">Yes</button>
+        <button type="button" onclick="chooseWeighted(false)">No</button>
     </div>
 
     <form id="subjectsForm"></form>

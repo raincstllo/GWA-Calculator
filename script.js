@@ -1,3 +1,29 @@
+let isWeighted = true;
+
+function askWeighted() {
+    const count = parseInt(document.getElementById('subjectCount').value);
+    const form = document.getElementById('subjectsForm');
+    form.innerHTML = '';
+    document.getElementById('result').innerHTML = '';
+    document.getElementById('gwaGoalSection').style.display = 'none';
+    document.getElementById('weightedQuestion').style.display = 'none';
+    if (isNaN(count) || count < 1) {
+        form.innerHTML += `
+            <div>
+                <p>Please enter a valid number of subjects.</p>
+            </div>
+        `;
+        return;
+    }
+    document.getElementById('weightedQuestion').style.display = 'flex';
+}
+
+function chooseWeighted(weighted) {
+    isWeighted = weighted;
+    document.getElementById('result').innerHTML = '';
+    generateSubjectInputs();
+}
+
 function generateSubjectInputs() {
     const count = parseInt(document.getElementById('subjectCount').value);
     const form = document.getElementById('subjectsForm');
