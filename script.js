@@ -65,20 +65,19 @@ function generateSubjectInputs() {
 
 function calculateMinimum() {
     const form = document.getElementById('subjectsForm');
-    const inputs = form.querySelectorAll('input');
     let totalUnits = 0, totalWeighted = 0, totalBlankUnits = 0, blankSubjects = [];
     const count = parseInt(document.getElementById('subjectCount').value);
 
-    for (let i = 0; i < count; i++) {
-        const units = parseFloat(inputs[i*3+1].value);
+    for (let i = 1; i <= count; i++) {
+        const units = parseFloat(form.elements[`units${i}`].value);
         if (isNaN(units) || units < 1) {
             document.getElementById('result').innerHTML = `<span style="color:red;">Units cannot be blank or less than 1 for any subject.</span>`;
             return;
         }
     }
 
-    for (let i = 0; i < count; i++) {
-        const gradeInput = inputs[i*3+2].value;
+    for (let i = 1; i <= count; i++) {
+        const gradeInput = form.elements[`grade${i}`].value;
         if (gradeInput !== "") {
             const grade = parseFloat(gradeInput);
             if (isNaN(grade) || grade < 65 || grade > 100) {
@@ -88,12 +87,12 @@ function calculateMinimum() {
         }
     }
 
-    for (let i = 0; i < count; i++) {
-        const units = parseFloat(inputs[i*3+1].value);
-        const gradeInput = inputs[i*3+2].value;
+    for (let i = 1; i <= count; i++) {
+        const units = parseFloat(form.elements[`units${i}`].value);
+        const gradeInput = form.elements[`grade${i}`].value;
         if (gradeInput === "") {
             totalBlankUnits += units;
-            blankSubjects.push(i+1);
+            blankSubjects.push(i);
         } else {
             const grade = parseFloat(gradeInput);
             totalUnits += units;
