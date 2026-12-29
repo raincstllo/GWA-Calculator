@@ -44,7 +44,7 @@ function generateSubjectInputs() {
         <table>
             <tr>
                 <th>Subject Name</th>
-                <th>Units</th>
+                ${isWeighted ? '<th>Units</th>' : ''}
                 <th>Grade</th>
             </tr>
         `;
@@ -52,7 +52,7 @@ function generateSubjectInputs() {
             tableHTML += `
                 <tr>
                     <td><input placeholder="Subject" type="text" name="name${i}"></td>
-                    <td><input placeholder="Units" type="number" name="units${i}" min="1" required></td>
+                    ${isWeighted ? `<td><input placeholder="Units" type="number" name="units${i}" min="1" required></td>` : ''}
                     <td><input placeholder="Grade" type="number" name="grade${i}" min="65" max="100"></td>
                 </tr>
             `;
@@ -68,11 +68,16 @@ function calculateMinimum() {
     let totalUnits = 0, totalWeighted = 0, totalBlankUnits = 0, blankSubjects = [];
     const count = parseInt(document.getElementById('subjectCount').value);
 
-    for (let i = 1; i <= count; i++) {
-        const units = parseFloat(form.elements[`units${i}`].value);
-        if (isNaN(units) || units < 1) {
-            document.getElementById('result').innerHTML = `<span style="color:red;">Units cannot be blank or less than 1 for any subject.</span>`;
-            return;
+    // Unweighted grades count every subject equally, as if each had 1 unit.
+    const getUnits = (i) => isWeighted ? parseFloat(form.elements[`units${i}`].value) : 1;
+
+    if (isWeighted) {
+        for (let i = 1; i <= count; i++) {
+            const units = getUnits(i);
+            if (isNaN(units) || units < 1) {
+                document.getElementById('result').innerHTML = `<span style="color:red;">Units cannot be blank or less than 1 for any subject.</span>`;
+                return;
+            }
         }
     }
 
@@ -88,7 +93,7 @@ function calculateMinimum() {
     }
 
     for (let i = 1; i <= count; i++) {
-        const units = parseFloat(form.elements[`units${i}`].value);
+        const units = getUnits(i);
         const gradeInput = form.elements[`grade${i}`].value;
         if (gradeInput === "") {
             totalBlankUnits += units;
