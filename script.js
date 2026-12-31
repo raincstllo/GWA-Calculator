@@ -1,3 +1,29 @@
+let isWeighted = true;
+
+function askWeighted() {
+    const count = parseInt(document.getElementById('subjectCount').value);
+    const form = document.getElementById('subjectsForm');
+    form.innerHTML = '';
+    document.getElementById('result').innerHTML = '';
+    document.getElementById('gwaGoalSection').style.display = 'none';
+    document.getElementById('weightedQuestion').style.display = 'none';
+    if (isNaN(count) || count < 1) {
+        form.innerHTML += `
+            <div>
+                <p>Please enter a valid number of subjects.</p>
+            </div>
+        `;
+        return;
+    }
+    document.getElementById('weightedQuestion').style.display = 'flex';
+}
+
+function chooseWeighted(weighted) {
+    isWeighted = weighted;
+    document.getElementById('result').innerHTML = '';
+    generateSubjectInputs();
+}
+
 function generateSubjectInputs() {
     const count = parseInt(document.getElementById('subjectCount').value);
     const form = document.getElementById('subjectsForm');
@@ -18,7 +44,7 @@ function generateSubjectInputs() {
         <table>
             <tr>
                 <th>Subject Name</th>
-                <th>Units</th>
+                ${isWeighted ? '<th>Units</th>' : ''}
                 <th>Grade</th>
             </tr>
         `;
@@ -26,7 +52,7 @@ function generateSubjectInputs() {
             tableHTML += `
                 <tr>
                     <td><input placeholder="Subject" type="text" name="name${i}"></td>
-                    <td><input placeholder="Units" type="number" name="units${i}" min="1" required></td>
+                    ${isWeighted ? `<td><input placeholder="Units" type="number" name="units${i}" min="1" required></td>` : ''}
                     <td><input placeholder="Grade" type="number" name="grade${i}" min="65" max="100"></td>
                 </tr>
             `;
@@ -39,20 +65,24 @@ function generateSubjectInputs() {
 
 function calculateMinimum() {
     const form = document.getElementById('subjectsForm');
-    const inputs = form.querySelectorAll('input');
     let totalUnits = 0, totalWeighted = 0, totalBlankUnits = 0, blankSubjects = [];
     const count = parseInt(document.getElementById('subjectCount').value);
 
-    for (let i = 0; i < count; i++) {
-        const units = parseFloat(inputs[i*3+1].value);
-        if (isNaN(units) || units < 1) {
-            document.getElementById('result').innerHTML = `<span style="color:red;">Units cannot be blank or less than 1 for any subject.</span>`;
-            return;
+    // Unweighted grades count every subject equally, as if each had 1 unit.
+    const getUnits = (i) => isWeighted ? parseFloat(form.elements[`units${i}`].value) : 1;
+
+    if (isWeighted) {
+        for (let i = 1; i <= count; i++) {
+            const units = getUnits(i);
+            if (isNaN(units) || units < 1) {
+                document.getElementById('result').innerHTML = `<span style="color:red;">Units cannot be blank or less than 1 for any subject.</span>`;
+                return;
+            }
         }
     }
 
-    for (let i = 0; i < count; i++) {
-        const gradeInput = inputs[i*3+2].value;
+    for (let i = 1; i <= count; i++) {
+        const gradeInput = form.elements[`grade${i}`].value;
         if (gradeInput !== "") {
             const grade = parseFloat(gradeInput);
             if (isNaN(grade) || grade < 65 || grade > 100) {
@@ -62,12 +92,12 @@ function calculateMinimum() {
         }
     }
 
-    for (let i = 0; i < count; i++) {
-        const units = parseFloat(inputs[i*3+1].value);
-        const gradeInput = inputs[i*3+2].value;
+    for (let i = 1; i <= count; i++) {
+        const units = getUnits(i);
+        const gradeInput = form.elements[`grade${i}`].value;
         if (gradeInput === "") {
             totalBlankUnits += units;
-            blankSubjects.push(i+1);
+            blankSubjects.push(i);
         } else {
             const grade = parseFloat(gradeInput);
             totalUnits += units;
